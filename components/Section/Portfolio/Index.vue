@@ -15,7 +15,7 @@ onMounted(async () => {
       <div class="text-white">
         <SectionChip icon="mdi-image-filter-none" section="portfolio" />
         <h2
-          data-aos="fade-up"
+          data-reveal="fade-up"
           class="font-weight-thin mb-10"
           :class="{ desktop: lgAndUp, mobile: !lgAndUp }"
         >
@@ -46,7 +46,7 @@ onMounted(async () => {
             <p
               class="project-title mx-3 font-weight-thin"
               :class="{ 'text-h4': lgAndUp, 'text-h5': !lgAndUp }"
-              data-aos="fade-up"
+              data-reveal="fade-up"
             >
               <a
                 href="https://romm.app"
@@ -57,7 +57,7 @@ onMounted(async () => {
                 The RomM Project
               </a>
             </p>
-            <p class="quote text-grey mt-4 px-3" data-aos="fade-up">
+            <p class="quote text-grey mt-4 px-3" data-reveal="fade-up">
               <i18n-t keypath="portfolio.romm.description1">
                 <template #romm><span class="accent">RomM</span></template>
                 <template #vue><span class="accent">Vue.js</span></template>
@@ -76,7 +76,7 @@ onMounted(async () => {
                 > </i18n-t
               >. <br /><br />
             </p>
-            <p class="quote text-grey px-3" data-aos="fade-up">
+            <p class="quote text-grey px-3" data-reveal="fade-up">
               <i18n-t keypath="portfolio.romm.description2">
                 <template #cicd><span class="accent">(CI/CD)</span></template>
                 <template #ghactions
@@ -84,7 +84,7 @@ onMounted(async () => {
                 > </i18n-t
               >. <br /><br />
             </p>
-            <p class="quote text-grey px-3" data-aos="fade-up">
+            <p class="quote text-grey px-3" data-reveal="fade-up">
               <i18n-t keypath="portfolio.romm.description3">
                 <template #stars
                   ><span class="accent">{{ rommStats.stars }}</span></template
@@ -111,71 +111,6 @@ onMounted(async () => {
 
         <v-divider :class="{ desktop: lgAndUp, 'my-16': !lgAndUp }" />
 
-        <v-row id="turtletrips-container" no-gutters class="pl-1">
-          <v-col cols="12">
-            <div class="preview-img-container mb-8">
-              <a
-                href="https://github.com/zurdi15/turtletrips"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="preview-img-link"
-              >
-                <v-img
-                  src="/personal_projects/turtletrips/preview.webp"
-                  class="preview-img"
-                />
-              </a>
-            </div>
-            <p
-              class="project-title mx-3 font-weight-thin"
-              :class="{ 'text-h4': lgAndUp, 'text-h5': !lgAndUp }"
-              data-aos="fade-up"
-            >
-              <a
-                href="https://github.com/zurdi15/turtletrips"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="preview-img-link"
-              >
-                TurtleTrips
-              </a>
-            </p>
-            <p class="quote text-grey mt-4 px-3" data-aos="fade-up">
-              <i18n-t keypath="portfolio.turtletrips.description1">
-                <template #turtletrips
-                  ><span class="accent">TurtleTrips</span></template
-                >
-                <template #tripplanner
-                  ><span class="accent">{{
-                    $t("portfolio.turtletrips.tripplanner")
-                  }}</span></template
-                >
-                <template #expenses
-                  ><span class="accent">{{
-                    $t("portfolio.turtletrips.expenses")
-                  }}</span></template
-                > </i18n-t
-              >. <br /><br />
-            </p>
-            <p class="quote text-grey px-3" data-aos="fade-up">
-              <i18n-t keypath="portfolio.turtletrips.description2">
-                <template #frontend
-                  ><span class="accent">Vue 3, Audhumla</span></template
-                >
-                <template #backend
-                  ><span class="accent">FastAPI</span></template
-                >
-                <template #pwa><span class="accent">PWA</span></template>
-                <template #ghcr
-                  ><span class="accent">GHCR</span></template
-                > </i18n-t
-              >.
-            </p>
-          </v-col>
-        </v-row>
-
-        <v-divider :class="{ desktop: lgAndUp, 'my-16': !lgAndUp }" />
-
         <v-row id="homelab-container" no-gutters class="pl-1">
           <v-col cols="12">
             <div class="preview-img-container mb-8">
@@ -187,11 +122,11 @@ onMounted(async () => {
             <p
               class="project-title mx-3 font-weight-thin"
               :class="{ 'text-h4': lgAndUp, 'text-h5': !lgAndUp }"
-              data-aos="fade-up"
+              data-reveal="fade-up"
             >
               {{ $t("portfolio.homelab.title") }}
             </p>
-            <p class="quote text-grey mt-4 px-3" data-aos="fade-up">
+            <p class="quote text-grey mt-4 px-3" data-reveal="fade-up">
               <i18n-t keypath="portfolio.homelab.description1">
                 <template #k3s><span class="accent">k3s</span></template>
                 <template #argocd
@@ -202,7 +137,7 @@ onMounted(async () => {
                 > </i18n-t
               >.
             </p>
-            <p class="quote text-grey mt-4 pr-3 pl-12" data-aos="fade-up">
+            <p class="quote text-grey mt-4 pr-3 pl-12" data-reveal="fade-up">
               <i18n-t keypath="portfolio.homelab.description2">
                 <template #infrastructure
                   ><span class="accent">{{
@@ -211,7 +146,7 @@ onMounted(async () => {
                 > </i18n-t
               >.
             </p>
-            <p class="quote text-grey mt-4 pr-3 pl-12" data-aos="fade-up">
+            <p class="quote text-grey mt-4 pr-3 pl-12" data-reveal="fade-up">
               <i18n-t keypath="portfolio.homelab.description3">
                 <template #delivery
                   ><span class="accent">{{
@@ -220,7 +155,7 @@ onMounted(async () => {
                 > </i18n-t
               >.
             </p>
-            <p class="quote text-grey mt-4 pr-3 pl-12" data-aos="fade-up">
+            <p class="quote text-grey mt-4 pr-3 pl-12" data-reveal="fade-up">
               <i18n-t keypath="portfolio.homelab.description4">
                 <template #networksecurity
                   ><span class="accent">{{
@@ -229,7 +164,7 @@ onMounted(async () => {
                 > </i18n-t
               >.
             </p>
-            <p class="quote text-grey mt-4 pr-3 pl-12" data-aos="fade-up">
+            <p class="quote text-grey mt-4 pr-3 pl-12" data-reveal="fade-up">
               <i18n-t keypath="portfolio.homelab.description5">
                 <template #nas
                   ><span class="accent">NAS</span></template
@@ -252,11 +187,11 @@ onMounted(async () => {
             <p
               class="project-title mx-3 font-weight-thin"
               :class="{ 'text-h4': lgAndUp, 'text-h5': !lgAndUp }"
-              data-aos="fade-up"
+              data-reveal="fade-up"
             >
               zurdi.dev
             </p>
-            <p class="quote text-grey mt-4 px-3" data-aos="fade-up">
+            <p class="quote text-grey mt-4 px-3" data-reveal="fade-up">
               <i18n-t keypath="portfolio.zurdi.description1">
                 <template #zurdi
                   ><span class="accent">zurdi.dev</span></template
@@ -272,7 +207,7 @@ onMounted(async () => {
                 </template> </i18n-t
               >. <br /><br />
             </p>
-            <p class="quote text-grey mt-4 px-3" data-aos="fade-up">
+            <p class="quote text-grey mt-4 px-3" data-reveal="fade-up">
               <i18n-t keypath="portfolio.zurdi.description2">
                 <template #fullstack
                   ><span class="accent">full stack</span></template

@@ -92,14 +92,6 @@ export default () => ({
       description5:
         "{nas}: centralized storage with volume sharing via NFS/SMB, data persistence for services and automated backups",
     },
-    turtletrips: {
-      description1:
-        "{turtletrips} is a self-hosted, multi-user {tripplanner} covering itinerary, bookings, {expenses} with Splitwise-style splitting, packing lists and a world map of everywhere you have been",
-      tripplanner: "trip planner",
-      expenses: "multi-currency expenses",
-      description2:
-        "Built with {frontend} and Vite on the frontend and {backend} with SQLAlchemy on the backend, shipped as an installable {pwa} and a multi-stage Docker image published to {ghcr} through GitHub Actions",
-    },
     zurdi: {
       description1:
         "{zurdi} is my personal portfolio, designed and developed from scratch to reflect both my technical skills and design sensibility. Built using {vue}, {nuxt}, and {vuetify}, it combines a clean, responsive interface with subtle animations and a focus on performance and accessibility",
