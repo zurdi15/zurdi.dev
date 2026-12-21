@@ -94,5 +94,9 @@ onMounted(() => {
 }
 .content-container-desktop {
   margin-left: 550px;
+  /* deja libre la navegación fija de la derecha (right 70px + 55px de ancho) */
+  padding-right: 150px !important;
+  /* flex item: sin esto crece hasta el ancho intrínseco de su contenido */
+  min-width: 0;
 }
 </style>

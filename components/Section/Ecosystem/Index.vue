@@ -51,19 +51,18 @@ const groups = ecosystem.map((group) => ({
           <h3 data-reveal="fade-up" class="group-title text-grey pl-5 mb-4">
             {{ $t(`ecosystem.groups.${group.key}`) }}
           </h3>
-          <v-row class="cards-container">
-            <v-col
+          <!-- Two columns only when the content column has room for them, not by viewport. -->
+          <div class="cards-container">
+            <div
               v-for="{ app, delay } in group.apps"
               :key="app.key"
-              cols="12"
-              md="6"
               data-reveal="fade-up"
               :data-reveal-delay="delay"
             >
-              <!-- The column reveals, the card moves on hover: two elements, two transitions. -->
+              <!-- The cell reveals, the card moves on hover: two elements, two transitions. -->
               <SectionEcosystemCard :app="app" />
-            </v-col>
-          </v-row>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -71,6 +70,9 @@ const groups = ecosystem.map((group) => ({
 </template>
 <style scoped>
 .cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
   max-width: 830px;
 }
 .group-title {
