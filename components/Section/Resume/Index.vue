@@ -24,7 +24,7 @@ const maskStyle = (image: string) => ({ "--mask": `url("${skillIcons[image]}")` 
       <div class="text-white">
         <SectionChip icon="mdi-briefcase-outline" section="resume" />
         <h2
-          data-aos="fade-up"
+          data-reveal="fade-up"
           class="font-weight-thin mb-10"
           :class="{ desktop: lgAndUp, mobile: !lgAndUp }"
         >
@@ -35,8 +35,8 @@ const maskStyle = (image: string) => ({ "--mask": `url("${skillIcons[image]}")` 
           <li
             v-for="(stage, stageIndex) in resume"
             :key="stageIndex"
-            class="stage glass"
-            data-aos="fade-up"
+            class="stage panel"
+            data-reveal="fade-up"
           >
             <p class="stage-header">
               <span class="stage-employer">{{

@@ -9,11 +9,11 @@ defineProps<{
 }>();
 </script>
 <template>
-  <div data-aos="fade-up" :data-aos-delay="skill.delay">
+  <div data-reveal="fade-up" :data-reveal-delay="skill.delay">
     <v-hover v-slot:default="{ props, isHovering }">
       <v-card
         v-bind="props"
-        class="skill-chip glass transparent ma-4"
+        class="skill-chip panel ma-4"
         height="244"
       >
         <v-card-text class="text-center text-white">

@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import type { EcosystemApp } from "~/utils/ecosystem";
 
-defineProps<{ app: EcosystemApp; delay: number }>();
+defineProps<{ app: EcosystemApp }>();
 </script>
 <template>
   <a
     :href="app.repo"
     target="_blank"
     rel="noopener noreferrer"
-    class="app-card glass d-flex flex-column h-100 pa-6"
-    data-aos="fade-up"
-    :data-aos-delay="delay"
+    class="app-card panel d-flex flex-column h-100 pa-6"
   >
     <div class="d-flex align-center mb-4">
       <img :src="app.logo" :alt="`${app.name} logo`" class="app-logo" width="48" height="48" loading="lazy" />

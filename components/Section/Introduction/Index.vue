@@ -11,7 +11,7 @@ const yearsOfExperience = ref(new Date().getFullYear() - 2017);
       <div class="text-white">
         <SectionChip icon="mdi-home-outline" section="introduction" />
         <h1
-          data-aos="fade-up" data-aos-delay="100"
+          data-reveal="fade-up" data-reveal-delay="100"
           class="font-weight-regular mb-10"
           :class="{ desktop: lgAndUp, mobile: !lgAndUp }"
         >
@@ -26,7 +26,7 @@ const yearsOfExperience = ref(new Date().getFullYear() - 2017);
           >.
         </h1>
         <p
-          data-aos="fade-up" data-aos-delay="150"
+          data-reveal="fade-up" data-reveal-delay="150"
           class="mb-16 pl-1 quote text-grey"
         >
           "{{ $t("introduction.quote") }}" - Edward V. Berard.

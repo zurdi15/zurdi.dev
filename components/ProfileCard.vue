@@ -26,8 +26,8 @@ const copyEmail = async () => {
 </script>
 <template>
   <v-card
-    data-aos="fade-right"
-    data-aos-delay="60"
+    data-reveal="fade-right"
+    data-reveal-delay="60"
     class="profile-card glass text-white position-relative transparent"
   >
     <v-row no-gutters class="justify-space-between">

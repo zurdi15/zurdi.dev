@@ -4,7 +4,7 @@ defineEmits(["open:settings"]);
 </script>
 <template>
   <v-btn
-    data-aos="fade-left" data-aos-delay="60"
+    data-reveal="fade-left" data-reveal-delay="60"
     id="settings-button"
     class="text-grey"
     :class="{ desktop: lgAndUp }"
@@ -23,7 +23,13 @@ defineEmits(["open:settings"]);
   border: 1px solid var(--v-theme-gray2);
   border-radius: 30px;
   background-color: var(--v-theme-gray3);
-  transition: color 0.3s, border-color 0.3s , transform 0.3s;
+  /* Its own transition replaces the reveal's (an id beats it), so it carries
+     the reveal's opacity and movement too. */
+  transition:
+    color 0.3s,
+    border-color 0.3s,
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 60ms,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 60ms;
 }
 #settings-button:hover {
   color: var(--v-theme-primary)!important;

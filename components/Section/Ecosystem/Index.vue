@@ -16,7 +16,7 @@ const groups = ecosystem.map((group) => ({
       <div class="text-white">
         <SectionChip icon="mdi-hexagon-multiple-outline" section="ecosystem" />
         <h2
-          data-aos="fade-up"
+          data-reveal="fade-up"
           class="font-weight-thin mb-10"
           :class="{ desktop: lgAndUp, mobile: !lgAndUp }"
         >
@@ -26,7 +26,7 @@ const groups = ecosystem.map((group) => ({
             >
           </i18n-t>
         </h2>
-        <p class="quote text-grey px-3 mb-12" data-aos="fade-up">
+        <p class="quote text-grey px-3 mb-12" data-reveal="fade-up">
           <i18n-t keypath="ecosystem.intro">
             <template #ui
               ><span class="accent">{{ $t("ecosystem.ui") }}</span></template
@@ -41,12 +41,20 @@ const groups = ecosystem.map((group) => ({
           </i18n-t>
         </p>
         <div v-for="group in groups" :key="group.key" class="mb-12">
-          <h3 data-aos="fade-up" class="group-title text-grey pl-5 mb-4">
+          <h3 data-reveal="fade-up" class="group-title text-grey pl-5 mb-4">
             {{ $t(`ecosystem.groups.${group.key}`) }}
           </h3>
           <v-row class="cards-container">
-            <v-col v-for="{ app, delay } in group.apps" :key="app.key" cols="12" md="6">
-              <SectionEcosystemCard :app="app" :delay="delay" />
+            <v-col
+              v-for="{ app, delay } in group.apps"
+              :key="app.key"
+              cols="12"
+              md="6"
+              data-reveal="fade-up"
+              :data-reveal-delay="delay"
+            >
+              <!-- The column reveals, the card moves on hover: two elements, two transitions. -->
+              <SectionEcosystemCard :app="app" />
             </v-col>
           </v-row>
         </div>

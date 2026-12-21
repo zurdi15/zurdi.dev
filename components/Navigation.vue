@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-  <div data-aos="fade-left" data-aos-delay="60" class="main-menu glass text-white">
+  <div data-reveal="fade-left" data-reveal-delay="60" class="main-menu glass text-white">
     <v-row no-gutters class="text-center py-2">
       <v-col
         v-for="section in sections"

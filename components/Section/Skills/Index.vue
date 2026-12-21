@@ -73,7 +73,7 @@ const staggered = groups.map((group) => ({
           section="skills"
         />
         <h2
-          data-aos="fade-up"
+          data-reveal="fade-up"
           class="font-weight-thin mb-10"
           :class="{ desktop: lgAndUp, mobile: !lgAndUp }"
         >
@@ -85,7 +85,7 @@ const staggered = groups.map((group) => ({
           </i18n-t>
         </h2>
         <div v-for="group in staggered" :key="group.key" class="mb-10">
-          <h3 data-aos="fade-up" class="group-title text-grey pl-5 mb-2">
+          <h3 data-reveal="fade-up" class="group-title text-grey pl-5 mb-2">
             {{ $t(`skills.groups.${group.key}`) }}
           </h3>
           <v-row no-gutters class="pl-1 chips-container">

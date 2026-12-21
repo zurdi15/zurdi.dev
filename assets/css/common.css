@@ -71,6 +71,12 @@ h2.mobile {
 .glass {
   backdrop-filter: blur(8px) !important;
 }
+/* .glass re-blurs the background video under it on every frame: fine for the
+   few fixed pieces (menu, profile card, drawer), but on cards that scroll it
+   drops frames. Those use a translucent fill that reads the same. */
+.panel {
+  background-color: rgba(22, 22, 22, 0.62) !important; /* over Vuetify surfaces too */
+}
 
 ::-webkit-scrollbar {
   width: 6px;

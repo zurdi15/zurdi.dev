@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from "vue";
 import { useDisplay } from "vuetify";
-import AOS from "aos";
 import MenuBtn from "./components/MenuBtn.vue";
 
 const { lgAndUp } = useDisplay();
@@ -14,7 +13,6 @@ function closeSettings() {
 }
 
 onMounted(() => {
-  AOS.init({ offset: lgAndUp ? 100 : 500, duration: 500 });
   currentBackground.value = localStorage.getItem("background") || "geometric";
   watch(
     // Wait for the first value of lgAndUp to be set

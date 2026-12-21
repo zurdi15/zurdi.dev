@@ -57,7 +57,7 @@ export default defineNuxtConfig({
   css: [
     "@/assets/css/common.css",
     "@/assets/css/themes.css",
-    "aos/dist/aos.css",
+    "@/assets/css/reveal.css",
   ],
   modules: ["vuetify-nuxt-module", "@nuxtjs/i18n"],
   vuetify: {
