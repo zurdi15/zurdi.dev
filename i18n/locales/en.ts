@@ -177,6 +177,38 @@ export default () => ({
         "Every section is handcrafted to demonstrate my {fullstack} expertise and attention to detail in user experience",
     },
   },
+  ecosystem: {
+    title: "Ecosystem",
+    "my-ecosystem": "My {ecosystem}",
+    ecosystem: "ecosystem",
+    intro:
+      "A suite of self-hosted apps I design, build and run on my own homelab. Each one keeps its own identity, but they all stand on the same foundations: one {ui} for every interface, one {sso} in front of all of them, {notifications} that reach my phone, and a {gitops} pipeline that ships every release",
+    ui: "UI library",
+    sso: "single sign-on",
+    notifications: "notifications through Bifrost",
+    "fork-of": "Fork of {upstream}",
+    groups: {
+      apps: "Apps",
+      foundations: "Foundations",
+    },
+    apps: {
+      bifrost:
+        "The bridge to my homelab: live nodes, Docker and Kubernetes services, deploys straight from Git and one inbox for every notification, with a native Android app.",
+      norna:
+        "Tasks and projects, built phone first: list, board, table and timeline views, a quick add that understands plain language, and an MCP endpoint for AI assistants.",
+      turtletrips:
+        "Trip planning for the whole family: itinerary, bookings, multi-currency expenses split Splitwise-style, and packing lists.",
+      berserk:
+        "A workout tracker: plan sessions on a calendar, log sets live with a rune for every muscle group, and watch personal records build up.",
+      muninn:
+        "A personal memory: holidays and long weekends six months ahead, pending things and ideas, and a reminder before it is too late.",
+      reorganizer:
+        "Photos and videos from the phone into my own folder structure: resumable multi-gigabyte uploads, classification rules and always a dry run first.",
+      audhumla:
+        "The UI library every app is carved from: one token contract, one component set and a theme per app, with contrast tests for every theme.",
+      syn: "The single sign-on door in front of every app: Authelia with its own portal, drawn in the same visual language as the rest.",
+    },
+  },
   skills: {
     title: "Skills",
     "tech-stack": "{tech} {stack}",

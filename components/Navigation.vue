@@ -21,6 +21,10 @@ const sections = [
     icon: "mdi-image-filter-none",
   },
   {
+    id: "ecosystem",
+    icon: "mdi-hexagon-multiple-outline",
+  },
+  {
     id: "skills",
     icon: "mdi-shape-outline",
   },
@@ -100,7 +104,7 @@ onBeforeUnmount(() => {
   border-radius: 30px;
   position: fixed;
   right: 70px;
-  top: calc(50dvh - 311px / 2);
+  top: calc(50dvh - 357px / 2);
   width: 55px;
   z-index: 1;
 }

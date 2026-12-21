@@ -31,6 +31,10 @@ const sections = [
     icon: "mdi-image-filter-none",
   },
   {
+    id: "ecosystem",
+    icon: "mdi-hexagon-multiple-outline",
+  },
+  {
     id: "skills",
     icon: "mdi-shape-outline",
   },

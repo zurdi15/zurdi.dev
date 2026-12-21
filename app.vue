@@ -69,6 +69,9 @@ onMounted(() => {
               <SectionPortfolio
                 :class="{ 'mt-150': lgAndUp, 'mt-100': !lgAndUp }"
               />
+              <SectionEcosystem
+                :class="{ 'mt-150': lgAndUp, 'mt-100': !lgAndUp }"
+              />
               <SectionSkills
                 :class="{ 'mt-150': lgAndUp, 'mt-100': !lgAndUp }"
               />

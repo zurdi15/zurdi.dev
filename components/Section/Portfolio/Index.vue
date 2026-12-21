@@ -160,7 +160,7 @@ onMounted(async () => {
             <p class="quote text-grey px-3" data-aos="fade-up">
               <i18n-t keypath="portfolio.turtletrips.description2">
                 <template #frontend
-                  ><span class="accent">Vue 3, PrimeVue</span></template
+                  ><span class="accent">Vue 3, Audhumla</span></template
                 >
                 <template #backend
                   ><span class="accent">FastAPI</span></template

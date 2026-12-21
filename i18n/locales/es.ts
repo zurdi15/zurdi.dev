@@ -177,6 +177,38 @@ export default () => ({
         "Cada sección está cuidadosamente elaborada para demostrar mi experiencia {fullstack} y mi atención al detalle en la experiencia de usuario",
     },
   },
+  ecosystem: {
+    title: "Ecosistema",
+    "my-ecosystem": "Mi {ecosystem}",
+    ecosystem: "ecosistema",
+    intro:
+      "Una suite de apps autoalojadas que diseño, desarrollo y opero en mi propio homelab. Cada una conserva su propia identidad, pero todas se apoyan en los mismos cimientos: una {ui} para todas las interfaces, un {sso} delante de todas ellas, {notifications} que llegan a mi móvil y un flujo {gitops} que despliega cada versión",
+    ui: "librería de UI",
+    sso: "inicio de sesión único",
+    notifications: "avisos a través de Bifrost",
+    "fork-of": "Fork de {upstream}",
+    groups: {
+      apps: "Apps",
+      foundations: "Cimientos",
+    },
+    apps: {
+      bifrost:
+        "El puente a mi homelab: nodos en directo, servicios de Docker y Kubernetes, despliegues directamente desde Git y una bandeja para todos los avisos, con app nativa para Android.",
+      norna:
+        "Tareas y proyectos pensados primero para el móvil: vistas de lista, tablero, tabla y cronograma, un alta rápida que entiende lenguaje natural y un endpoint MCP para asistentes de IA.",
+      turtletrips:
+        "Planificación de viajes para toda la familia: itinerario, reservas, gastos multidivisa repartidos al estilo Splitwise y listas de equipaje.",
+      berserk:
+        "Registro de entrenamientos: planifica sesiones en un calendario, apunta las series en directo con una runa para cada grupo muscular y mira cómo crecen tus récords.",
+      muninn:
+        "Una memoria personal: festivos y puentes con seis meses de antelación, pendientes e ideas, y un aviso antes de que sea tarde.",
+      reorganizer:
+        "Fotos y vídeos del móvil a mi propia estructura de carpetas: subidas de varios gigas que se reanudan, reglas de clasificación y siempre un ensayo antes de mover nada.",
+      audhumla:
+        "La librería de UI de la que salen todas las apps: un contrato de tokens, un set de componentes y un tema por app, con tests de contraste para cada tema.",
+      syn: "La puerta de inicio de sesión único delante de todas las apps: Authelia con un portal propio, dibujado con el mismo lenguaje visual que el resto.",
+    },
+  },
   skills: {
     title: "Skills",
     "tech-stack": "{stack} {tech}",
