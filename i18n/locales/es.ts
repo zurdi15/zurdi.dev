@@ -51,85 +51,15 @@ export default () => ({
   },
   resume: {
     title: "Currículum",
-    education: "Educación",
+    education: "Formación",
     experience: "Experiencia",
-    groups: {
-      tmc: "TMC",
-      busuu: "Busuu",
-      alten: "Alten",
-      education: "Educación",
+    present: "Actualidad",
+    kinds: {
+      consultancy: "Consultora",
+      product: "Empresa de producto",
     },
-    items: [
-      {
-        group: "tmc",
-        date: "13 Nov 2026 - Presente",
-        description: "DevOps/Sysadmin en ENGIE",
-        stack: [
-          { name: "On-premise", icon: "mdi-server-network" },
-          { name: "Azure", icon: "mdi-microsoft-azure" },
-          { name: "Linux", icon: "mdi-linux" },
-          { name: "Windows", icon: "mdi-microsoft-windows" },
-        ],
-      },
-      {
-        group: "busuu",
-        date: "Ago 2025 - Jul 2026",
-        description: "Platform Engineer (CloudOps) en Busuu",
-        stack: [
-          { name: "AWS", icon: "mdi-aws" },
-          { name: "Kubernetes", icon: "mdi-kubernetes" },
-          { name: "Karpenter", image: "karpenter" },
-          { name: "Terraform", icon: "mdi-terraform" },
-          { name: "ArgoCD", image: "argocd" },
-          { name: "New Relic", image: "newrelic" },
-        ],
-      },
-      {
-        group: "tmc",
-        date: "Feb 2022 - Ago 2025",
-        description: "Senior MLOps Engineer en Inditex",
-        stack: [
-          { name: "Azure", icon: "mdi-microsoft-azure" },
-          { name: "Terraform", icon: "mdi-terraform" },
-          { name: "Azure DevOps", image: "azuredevops" },
-          { name: "Python", icon: "mdi-language-python" },
-        ],
-      },
-      {
-        group: "tmc",
-        date: "Ene 2021 - Feb 2022",
-        description: "Senior Data Engineer en Atresmedia",
-        stack: [
-          { name: "AWS", icon: "mdi-aws" },
-          { name: "Ansible", icon: "mdi-ansible" },
-          { name: "Python", icon: "mdi-language-python" },
-        ],
-      },
-      {
-        group: "tmc",
-        date: "Dic 2019 - Ene 2021",
-        description: "Data Engineer en Orange España",
-        stack: [
-          { name: "On-premise", icon: "mdi-server-network" },
-          { name: "Python", icon: "mdi-language-python" },
-        ],
-      },
-      {
-        group: "alten",
-        date: "May 2017 - Dic 2019",
-        description: "Data Engineer en Unidad Editorial",
-        stack: [
-          { name: "On-premise", icon: "mdi-server-network" },
-          { name: "Python", icon: "mdi-language-python" },
-        ],
-      },
-      {
-        group: "education",
-        title: "Universidad de Alcalá de Henares, Madrid, España",
-        date: "2011",
-        description: "Grado en Ingeniería Informática",
-      },
-    ],
+    degree: "Grado en Ingeniería Informática",
+    university: "Universidad de Alcalá de Henares, Madrid",
   },
   portfolio: {
     title: "Portfolio",

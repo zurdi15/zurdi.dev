@@ -1,52 +1,25 @@
 <script setup lang="ts">
 import { useDisplay } from "vuetify";
 import { useI18n } from "vue-i18n";
+import { formatMonth, resume, type Role } from "~/utils/resume";
 
 const { lgAndUp } = useDisplay();
-const { tm } = useI18n();
+const { t, locale } = useI18n();
 const skillIcons = useSkillIcons();
-const resume = computed(() => {
-  const groups: {
-    key: string;
-    items: {
-      title?: string;
-      group: string;
-      date: string;
-      description: string;
-      stack: { name: string; icon?: string; image?: string }[];
-    }[];
-  }[] = [];
 
-  for (const item of tm("resume.items") as any[]) {
-    const role = {
-      title: item.title,
-      group: item.group,
-      date: item.date,
-      description: item.description,
-      stack: (item.stack ?? []) as {
-        name: string;
-        icon?: string;
-        image?: string;
-      }[],
-    };
-    const currentGroup = groups.at(-1);
-
-    if (currentGroup?.key === role.group) {
-      currentGroup.items.push(role);
-    } else {
-      groups.push({ key: role.group, items: [role] });
-    }
-  }
-
-  return groups;
-});
+const period = (role: Role) =>
+  role.end || role.start.includes("-")
+    ? `${formatMonth(role.start, locale.value)} – ${
+        role.end ? formatMonth(role.end, locale.value) : t("resume.present")
+      }`
+    : formatMonth(role.start, locale.value);
 
 // Vite inlines SVGs under 4kB as data URIs that keep their single quotes, and an
 // unquoted url() rejects those, taking the whole declaration down with it.
 const maskStyle = (image: string) => ({ "--mask": `url("${skillIcons[image]}")` });
 </script>
 <template>
-  <section id="resume" :class="{ 'mr-65': !lgAndUp }">
+  <section id="resume">
     <div class="section-inner-container ma-auto py-0 px-1">
       <div class="text-white">
         <SectionChip icon="mdi-briefcase-outline" section="resume" />
@@ -58,131 +31,159 @@ const maskStyle = (image: string) => ({ "--mask": `url("${skillIcons[image]}")` 
           {{ $t("resume.experience") }} &
           <span class="accent">{{ $t("resume.education") }}</span>
         </h2>
-        <v-row no-gutters class="resume-timeline">
-          <v-col
-            v-for="(group, groupIndex) in resume"
-            :key="groupIndex"
-            cols="12"
-            :data-aos="groupIndex % 2 === 0 ? 'fade-right' : 'fade-left'"
-            class="role-group-container"
+        <ol class="timeline" :class="{ compact: !lgAndUp }">
+          <li
+            v-for="(stage, stageIndex) in resume"
+            :key="stageIndex"
+            class="stage glass"
+            data-aos="fade-up"
           >
-            <div class="role-group">
-              <div class="role-group-header">
-                {{ $t(`resume.groups.${group.key}`) }}
-              </div>
-              <div
-                v-for="(item, index) in group.items"
-                :key="index"
-                class="date-container"
+            <p class="stage-header">
+              <span class="stage-employer">{{
+                stage.employer === "education" ? $t("resume.education") : stage.employer
+              }}</span>
+              <span v-if="stage.kind" class="stage-kind">
+                · {{ $t(`resume.kinds.${stage.kind}`) }}</span
               >
-                <span class="date">{{ item.date }}</span>
-                <p class="date-description mt-4">
-                  {{ item.description }}
-                </p>
-                <p
-                  v-if="item.title && group.key === 'education'"
-                  class="role-company"
-                >
-                  {{ item.title }}
-                </p>
-                <div class="d-flex flex-wrap ga-1">
-                  <v-chip
-                    v-for="tech in item.stack"
-                    :key="tech.name"
-                    size="small"
-                    class="mt-1"
-                    label
-                  >
-                    <span
-                      v-if="tech.image"
-                      class="tech-mask mr-2"
-                      :style="maskStyle(tech.image)"
-                    />
-                    <v-icon
-                      v-else
-                      size="20"
-                      class="mr-2 accent"
-                      >{{ tech.icon }}</v-icon
-                    >{{ tech.name }}
-                  </v-chip>
-                </div>
+            </p>
+            <div
+              v-for="(role, roleIndex) in stage.roles"
+              :key="roleIndex"
+              class="role"
+              :class="{ current: !role.end && role.start.includes('-') }"
+            >
+              <span class="role-period">{{ period(role) }}</span>
+              <p class="role-title">
+                {{ role.titleKey ? $t(`resume.${role.titleKey}`) : role.title }}
+              </p>
+              <p v-if="role.client || role.clientKey" class="role-client">
+                {{ role.clientKey ? $t(`resume.${role.clientKey}`) : role.client }}
+              </p>
+              <div v-if="role.stack" class="d-flex flex-wrap ga-1 mt-3">
+                <v-chip v-for="tech in role.stack" :key="tech.name" size="small" label>
+                  <span v-if="tech.image" class="tech-mask mr-2" :style="maskStyle(tech.image)" />
+                  <v-icon v-else size="20" class="mr-2 accent">{{ tech.icon }}</v-icon
+                  >{{ tech.name }}
+                </v-chip>
               </div>
             </div>
-          </v-col>
-        </v-row>
+          </li>
+        </ol>
       </div>
     </div>
   </section>
 </template>
 <style scoped>
-.resume-timeline {
+/* The line runs in a gutter left of the cards, never through them: one dot per
+   role sits on it, level with the role's period. Every offset below derives
+   from these variables, so the dots and the line cannot drift apart. */
+.timeline {
+  --gutter: 40px; /* from the timeline's left edge to the cards */
+  --line-x: 8px; /* the line's centre, from the same edge */
+  --pad: 26px; /* card padding */
+  --header: 38px; /* stage header line + its margin */
+  --period: 20px; /* line height of a role's period */
+  --dot: 11px;
+  list-style: none;
+  margin: 0;
+  max-width: 800px;
+  padding: 0 0 0 var(--gutter);
   position: relative;
-  padding-left: 0 !important;
 }
-.resume-timeline::before {
-  background: #333;
+.timeline.compact {
+  --gutter: 26px;
+  --line-x: 5px;
+  --pad: 20px;
+}
+/* From the newest role, fading out into the past. */
+.timeline::before {
+  background: linear-gradient(
+    to bottom,
+    var(--v-theme-gray2) calc(100% - 160px),
+    transparent
+  );
+  bottom: 0;
   content: "";
+  left: calc(var(--line-x) - 0.5px);
   position: absolute;
-  top: 0;
-  bottom: 28px;
-  left: 19px;
+  top: calc(1px + var(--pad) + var(--header) + var(--period) / 2);
   width: 1px;
-  pointer-events: none;
-  z-index: 3;
 }
-.date-container {
-  position: relative;
-  padding-left: 0 !important;
-  padding-bottom: 68px !important;
+.stage {
+  border: 1px solid var(--v-theme-gray2);
+  border-radius: 30px;
+  padding: var(--pad);
 }
-.role-group-container {
-  position: relative;
-  padding-bottom: 28px !important;
+.stage + .stage {
+  margin-top: 24px;
 }
-.role-group {
-  border-radius: 18px;
-  padding: 20px 22px 0 50px;
-  backdrop-filter: blur(8px);
-  background: rgba(0, 0, 0, 0.15);
-}
-.role-group-header {
-  color: var(--v-theme-primary);
+.stage-header {
   font-size: 15px;
+  line-height: 22px;
+  margin-bottom: calc(var(--header) - 22px);
+  white-space: nowrap;
+}
+.stage-employer {
+  color: var(--v-theme-primary);
   font-weight: 600;
   letter-spacing: 0.04em;
-  margin-bottom: 18px;
 }
-.date-container::before {
-  background: #656565;
-  border-radius: 50%;
-  content: "";
-  height: 12px;
-  left: -35px;
-  position: absolute;
-  top: 7px;
-  transition: 0.3s;
-  width: 12px;
-  z-index: 5;
-  transition: background 0.5s ease;
-}
-.date-container:hover::before {
-  background: var(--v-theme-primary);
-}
-.date-container:hover .date {
-  color: var(--v-theme-primary);
-  transition: color 0.5s ease;
-}
-.date {
+.stage-kind {
   color: var(--v-theme-gray1);
-  transition: color 0.5s ease;
 }
-.role-company {
+.role {
+  position: relative;
+}
+.role + .role {
+  margin-top: 32px;
+}
+/* The dot: back across the card's padding and border, onto the line. */
+.role::before {
+  background: var(--v-theme-gray3);
+  border: 2px solid var(--v-theme-gray2);
+  border-radius: 50%;
+  box-sizing: border-box;
+  content: "";
+  height: var(--dot);
+  left: calc(-1 * (var(--pad) + 1px + var(--gutter) - var(--line-x)) - var(--dot) / 2);
+  position: absolute;
+  top: calc((var(--period) - var(--dot)) / 2);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  width: var(--dot);
+}
+.role.current::before,
+.role:hover::before {
+  background: var(--v-theme-primary);
+  border-color: var(--v-theme-primary);
+}
+.role.current::before {
+  box-shadow: 0 0 0 4px rgba(40, 233, 140, 0.18);
+}
+.role-period {
+  color: var(--v-theme-gray1);
+  display: block;
+  font-size: 14px;
+  line-height: var(--period);
+  transition: color 0.3s ease;
+}
+.role.current .role-period,
+.role:hover .role-period {
+  color: var(--v-theme-primary);
+}
+.role-title {
+  font-size: 20px;
+  line-height: 1.35;
+  margin-top: 8px;
+}
+.compact .role-title {
+  font-size: 18px;
+}
+.role-client {
   color: var(--v-theme-gray1);
   font-size: 15px;
-  margin: 0 0 12px;
-}
-.date-description {
-  font-size: 20px;
+  margin-top: 2px;
 }
 /* Logos ship as flat SVGs, so they are masked rather than drawn: that lets the
    accent color come from CSS, matching the mdi icons in the sibling chips. */
