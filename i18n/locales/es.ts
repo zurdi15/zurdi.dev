@@ -109,6 +109,8 @@ export default () => ({
     sso: "inicio de sesión único",
     notifications: "avisos a través de Bifrost",
     "fork-of": "Fork de {upstream}",
+    previous: "Captura anterior",
+    next: "Captura siguiente",
     groups: {
       apps: "Apps",
       foundations: "Cimientos",

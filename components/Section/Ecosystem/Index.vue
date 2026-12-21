@@ -7,7 +7,10 @@ const { lgAndUp } = useDisplay();
 // The right-hand card of each row arrives a beat after the left one.
 const groups = ecosystem.map((group) => ({
   ...group,
-  apps: group.apps.map((app, index) => ({ app, delay: 50 + (index % 2) * 100 })),
+  apps: group.apps.map((app, index) => ({
+    app,
+    delay: 50 + (index % 2) * 100,
+  })),
 }));
 </script>
 <template>
@@ -22,7 +25,9 @@ const groups = ecosystem.map((group) => ({
         >
           <i18n-t keypath="ecosystem.my-ecosystem">
             <template #ecosystem
-              ><span class="accent">{{ $t("ecosystem.ecosystem") }}</span></template
+              ><span class="accent">{{
+                $t("ecosystem.ecosystem")
+              }}</span></template
             >
           </i18n-t>
         </h2>
@@ -35,7 +40,9 @@ const groups = ecosystem.map((group) => ({
               ><span class="accent">{{ $t("ecosystem.sso") }}</span></template
             >
             <template #notifications
-              ><span class="accent">{{ $t("ecosystem.notifications") }}</span></template
+              ><span class="accent">{{
+                $t("ecosystem.notifications")
+              }}</span></template
             >
             <template #gitops><span class="accent">GitOps</span></template>
           </i18n-t>

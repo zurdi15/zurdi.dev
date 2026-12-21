@@ -109,6 +109,8 @@ export default () => ({
     sso: "single sign-on",
     notifications: "notifications through Bifrost",
     "fork-of": "Fork of {upstream}",
+    previous: "Previous screenshot",
+    next: "Next screenshot",
     groups: {
       apps: "Apps",
       foundations: "Foundations",
