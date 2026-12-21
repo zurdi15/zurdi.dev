@@ -19,6 +19,44 @@ const period = (role: Role) =>
 const maskStyle = (image: string) => ({
   "--mask": `url("${skillIcons[image]}")`,
 });
+
+// The role in focus: the one closest to the middle of the screen while the
+// timeline is on it, none when the section is out of view.
+const focused = ref<string | null>(null);
+let frame = 0;
+function updateFocus() {
+  frame = 0;
+  const middle = window.innerHeight / 2;
+  let best: { key: string; distance: number } | null = null;
+  for (const el of document.querySelectorAll<HTMLElement>(
+    "#resume [data-role]",
+  )) {
+    const box = el.getBoundingClientRect();
+    if (box.bottom < 0 || box.top > window.innerHeight) continue;
+    const distance =
+      middle < box.top
+        ? box.top - middle
+        : middle > box.bottom
+          ? middle - box.bottom
+          : 0;
+    if (!best || distance < best.distance)
+      best = { key: el.dataset.role!, distance };
+  }
+  focused.value = best?.key ?? null;
+}
+function onScroll() {
+  if (!frame) frame = requestAnimationFrame(updateFocus);
+}
+onMounted(() => {
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  updateFocus();
+});
+onBeforeUnmount(() => {
+  window.removeEventListener("scroll", onScroll);
+  window.removeEventListener("resize", onScroll);
+  if (frame) cancelAnimationFrame(frame);
+});
 </script>
 <template>
   <section id="resume">
@@ -54,8 +92,8 @@ const maskStyle = (image: string) => ({
               v-for="(role, roleIndex) in stage.roles"
               :key="roleIndex"
               class="role"
-              :class="{ current: !role.end && role.start.includes('-') }"
-              data-reveal="mark"
+              :class="{ focused: focused === `${stageIndex}-${roleIndex}` }"
+              :data-role="`${stageIndex}-${roleIndex}`"
             >
               <span class="role-period">{{ period(role) }}</span>
               <p class="role-title">
@@ -154,12 +192,12 @@ const maskStyle = (image: string) => ({
 .role + .role {
   margin-top: 32px;
 }
-/* The dot: back across the card's padding and border, onto the line. Lit by
-   default; with the reveal plugin running it waits, grey, until its own role
-   scrolls into view, so the dots light up one by one as the reader goes down. */
+/* The dot: back across the card's padding and border, onto the line. Grey at
+   rest; the role in focus (the one at the middle of the screen, or under the
+   pointer) lights its dot, its period and its title. */
 .role::before {
-  background: var(--v-theme-primary);
-  border: 2px solid var(--v-theme-primary);
+  background: var(--v-theme-gray3);
+  border: 2px solid var(--v-theme-gray2);
   border-radius: 50%;
   box-sizing: border-box;
   content: "";
@@ -170,42 +208,36 @@ const maskStyle = (image: string) => ({
   position: absolute;
   top: calc((var(--period) - var(--dot)) / 2);
   transition:
-    background-color 0.45s ease,
-    border-color 0.45s ease,
-    box-shadow 0.45s ease,
-    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-  /* after the card has started rising, so the light lands on a settled dot */
-  transition-delay: 0.2s;
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
   width: var(--dot);
 }
-.reveal-ready .role:not(.revealed)::before {
-  background: var(--v-theme-gray3);
-  border-color: var(--v-theme-gray2);
-  transform: scale(0.7);
-}
-.reveal-ready .role.reveal-instant::before {
-  transition: none;
-}
-.role.current::before {
+.role.focused::before,
+.role:hover::before {
+  background: var(--v-theme-primary);
+  border-color: var(--v-theme-primary);
   box-shadow: 0 0 0 4px rgba(40, 233, 140, 0.18);
-}
-.reveal-ready .role.current:not(.revealed)::before {
-  box-shadow: none;
+  transform: scale(1.15);
 }
 .role-period {
   color: var(--v-theme-gray1);
   display: block;
   font-size: 14px;
   line-height: var(--period);
-  transition: color 0.3s ease;
+  transition: color 0.35s ease;
 }
-.role.current .role-period,
-.role:hover .role-period {
+.role.focused .role-period,
+.role:hover .role-period,
+.role.focused .role-title,
+.role:hover .role-title {
   color: var(--v-theme-primary);
 }
 .role-title {
   font-size: 20px;
   line-height: 1.35;
+  transition: color 0.35s ease;
   margin-top: 8px;
 }
 .compact .role-title {
