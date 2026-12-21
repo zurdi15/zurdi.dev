@@ -64,15 +64,7 @@ function onScroll() {
 }
 
 function scrollTo(section: string) {
-  let scrollNegativeOffset = 50;
-  if (import.meta.client) {
-    const el = document.getElementById(section);
-    if (el) {
-      const y =
-        el.getBoundingClientRect().top + window.scrollY - scrollNegativeOffset;
-      window.scrollTo({ top: y });
-    }
-  }
+  scrollToSection(section);
 }
 
 function changeLocale(newLocale: "en" | "es") {
@@ -209,9 +201,12 @@ onBeforeUnmount(() => {
   border-radius: 10px !important;
 }
 .section-icon {
-  transition: color 0.3s ease, transform 0.3s ease;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
 }
-.section-icon.hovering, .section-icon.current {
+.section-icon.hovering,
+.section-icon.current {
   color: var(--v-theme-primary) !important;
   transform: scale(1.15) !important;
 }

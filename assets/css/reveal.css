@@ -16,6 +16,13 @@
 .reveal-ready [data-reveal="fade-right"] {
   transform: translate3d(-28px, 0, 0);
 }
+/* "mark": nothing hides, the element only learns when it has been reached
+   (.revealed), for effects of its own — the resume's timeline dots. */
+.reveal-ready [data-reveal="mark"] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
 .reveal-ready [data-reveal].revealed {
   opacity: 1;
   transform: none;

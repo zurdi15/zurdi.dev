@@ -52,15 +52,7 @@ function onScroll() {
 }
 
 function scrollTo(section: string) {
-  let scrollNegativeOffset = 50;
-  if (import.meta.client) {
-    const el = document.getElementById(section);
-    if (el) {
-      const y =
-        el.getBoundingClientRect().top + window.scrollY - scrollNegativeOffset;
-      window.scrollTo({ top: y });
-    }
-  }
+  scrollToSection(section);
 }
 
 onMounted(() => {
@@ -73,7 +65,11 @@ onBeforeUnmount(() => {
 });
 </script>
 <template>
-  <div data-reveal="fade-left" data-reveal-delay="60" class="main-menu glass text-white">
+  <div
+    data-reveal="fade-left"
+    data-reveal-delay="60"
+    class="main-menu glass text-white"
+  >
     <v-row no-gutters class="text-center py-2">
       <v-col
         v-for="section in sections"
@@ -112,7 +108,9 @@ onBeforeUnmount(() => {
 #settings-container {
   cursor: pointer;
   color: var(--v-theme-gray1);
-  transition: color 0.3s, transform 0.3s;
+  transition:
+    color 0.3s,
+    transform 0.3s;
   display: block;
   position: relative;
 }
@@ -151,7 +149,8 @@ onBeforeUnmount(() => {
   width: 10px;
   z-index: -1;
 }
-.section-container:hover .tooltip, #settings-container:hover .tooltip {
+.section-container:hover .tooltip,
+#settings-container:hover .tooltip {
   opacity: 1;
   visibility: visible;
   right: calc(100% + 10px);

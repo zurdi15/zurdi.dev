@@ -22,32 +22,14 @@ export default () => ({
     driven: "driven",
     "driven-design": "by design",
     quote1:
-      "{cloudops} (Cloud Operations) is the discipline that focuses on optimizing, managing, and automating cloud infrastructure and services. It combines best practices from {devops}, infrastructure management, and cloud engineering to ensure scalable, reliable, and efficient cloud systems",
+      "I'm a {cloudops} engineer who came to the cloud from data and MLOps. I build platforms entirely as code, with {terraform} and {gitops}, and I like it when a design decision shows up in the bill",
     quote2:
-      "As a CloudOps Engineer with previous experience as a MLOps Engineer and Data Engineer, I am specialized in infrastructure automation, cloud optimization, {infraascode} and DevOps practices applied to cloud infrastructure",
-    infraascode: "infrastructure as code",
+      "Most recently: a {multiaccount} AWS platform of five EKS clusters serving two products, and an {agentic} incident-triage system that reads alerts, code and infrastructure and proposes the fix straight in {teams}",
     quote3:
-      "Over the past year I worked on a {multiaccount} AWS platform as part of a four-person platform team: five EKS clusters serving two products across sandbox, staging and production, defined entirely as code with {terraform} and delivered through {gitops} with Argo CD. The team's remit ran from networking and security to autoscaling, cost and the on-call rotation",
+      "On my own time I'm a {fullstack} developer: I founded {rommapp}, and I build a whole {ecosystem} of self-hosted apps that run on my own {k3s} homelab",
     multiaccount: "multi-account",
-    terraform: "Terraform and Terragrunt",
-    quote4:
-      "I enjoy the part where a design decision shows up directly in the bill: I redesigned how the platform scales, moving node provisioning to {karpenter} and event-driven workloads to {keda} with deliberate use of {spot}, and wired {costchecks} into the infrastructure pipelines so every deployment surfaces its own spend delta",
-    spot: "Spot capacity",
-    costchecks: "cost-impact checks",
-    quote5:
-      "Beyond infrastructure, I focus on bringing modern AI into {workflows}, where it actually pays off. I built an {agentic} incident-triage system: a custom agent loop that discovers its own tooling from {mcp} for New Relic, AWS and an internal knowledge base, correlates alerts and traces with the application code, the Terraform behind the infrastructure and live cloud state, and posts a focused root-cause hypothesis and proposed fix straight into {teams}",
-    workflows: "real operational workflows",
     agentic: "agentic",
-    mcp: "MCP servers",
-    quote6:
-      "As a {fullstack} developer, I founded {rommapp}: an open-source, self-hosted solution that helps manage retro game libraries, focused on design and user experience. I also build {turtletrips}, a self-hosted trip planner covering itineraries, bookings and shared expenses, shipped as an installable PWA",
-    quote7:
-      "In addition, I run my own personal platform on a single-node {k3s} cluster, where every workload is delivered through {argocd}. This hands-on experience allows me to continuously explore new technologies, improve infrastructure management and fine-tune deployments in a real-world environment, further strengthening my DevOps and {sysadmin} skills",
-    sysadmin: "system administration",
-    quote8:
-      "I am a proactive individual with a strong ability to learn who enjoys collaborating with {multidisciplinary} and {multicultural} teams",
-    multidisciplinary: "multidisciplinary",
-    multicultural: "multicultural",
+    ecosystem: "ecosystem",
   },
   resume: {
     title: "Resume",

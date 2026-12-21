@@ -22,32 +22,14 @@ export default () => ({
     driven: "guiado",
     "driven-design": "por el diseño",
     quote1:
-      "{cloudops} (Cloud Operations) es la disciplina que se enfoca en optimizar, gestionar y automatizar la infraestructura y los servicios en la nube. Combina las mejores prácticas de {devops}, gestión de infraestructura e ingeniería de nube para garantizar sistemas de nube escalables, confiables y eficientes",
+      "Soy ingeniero {cloudops} y llegué a la nube desde los datos y el MLOps. Construyo plataformas íntegramente como código, con {terraform} y {gitops}, y disfruto cuando una decisión de diseño se nota en la factura",
     quote2:
-      "Como ingeniero CloudOps con experiencia previa como Ingeniero MLOps e Ingeniero de Datos, estoy especializado en automatización de infraestructura, optimización de nube, {infraascode} y prácticas de DevOps aplicadas a infraestructura de nube",
-    infraascode: "infraestructura como código",
+      "Lo último: una plataforma AWS {multiaccount} de cinco clústeres EKS para dos productos, y un sistema {agentic} de triaje de incidencias que cruza alertas, código e infraestructura y propone el arreglo directamente en {teams}",
     quote3:
-      "Durante el último año he trabajado en una plataforma AWS {multiaccount} como parte de un equipo de plataforma de cuatro personas: cinco clústeres EKS que dan servicio a dos productos en sandbox, staging y producción, definida íntegramente como código con {terraform} y desplegada mediante {gitops} con Argo CD. El alcance del equipo iba desde la red y la seguridad hasta el autoescalado, el coste y la guardia de on-call",
+      "En mi tiempo libre soy desarrollador {fullstack}: fundé {rommapp} y construyo todo un {ecosystem} de apps autoalojadas que corren en mi propio homelab con {k3s}",
     multiaccount: "multi-cuenta",
-    terraform: "Terraform y Terragrunt",
-    quote4:
-      "Disfruto especialmente de la parte en la que una decisión de diseño se nota directamente en la factura: rediseñé el escalado de la plataforma, llevando el aprovisionamiento de nodos a {karpenter} y las cargas dirigidas por eventos a {keda}, con un uso deliberado de {spot}, e integré {costchecks} en los pipelines de infraestructura para que cada despliegue muestre su propio delta de gasto",
-    spot: "capacidad Spot",
-    costchecks: "controles de impacto en coste",
-    quote5:
-      "Más allá de la infraestructura, me centro en llevar la IA moderna a {workflows}, donde de verdad aporta. He desarrollado un sistema {agentic} de triaje de incidencias: un bucle de agente propio que descubre sus herramientas desde {mcp} de New Relic, AWS y una base de conocimiento interna, cruza alertas y trazas con el código de la aplicación, el Terraform que define la infraestructura y el estado real del cloud, y publica una hipótesis de causa raíz enfocada junto a una propuesta de solución directamente en {teams}",
-    workflows: "workflows operativos reales",
     agentic: "agéntico",
-    mcp: "servidores MCP",
-    quote6:
-      "Como desarrollador {fullstack}, fundé {rommapp}: una solución de código abierto y autohospedada que ayuda a gestionar bibliotecas de juegos retro, enfocada en el diseño y la experiencia de usuario. También desarrollo {turtletrips}, un planificador de viajes autoalojado que cubre itinerarios, reservas y gastos compartidos, distribuido como una PWA instalable",
-    quote7:
-      "Además, gestiono mi propia plataforma personal sobre un clúster {k3s} de un solo nodo, donde cada workload se despliega a través de {argocd}. Esta experiencia práctica me permite explorar continuamente nuevas tecnologías, mejorar la gestión de la infraestructura y optimizar los despliegues en un entorno del mundo real, fortaleciendo aún más mis habilidades de DevOps y {sysadmin}",
-    sysadmin: "administración de sistemas",
-    quote8:
-      "Soy una persona proactiva con una gran capacidad de aprendizaje que disfruta colaborar con equipos {multidisciplinary} y {multicultural}",
-    multidisciplinary: "multidisciplinares",
-    multicultural: "multiculturales",
+    ecosystem: "ecosistema",
   },
   resume: {
     title: "Currículum",

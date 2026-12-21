@@ -16,7 +16,9 @@ const period = (role: Role) =>
 
 // Vite inlines SVGs under 4kB as data URIs that keep their single quotes, and an
 // unquoted url() rejects those, taking the whole declaration down with it.
-const maskStyle = (image: string) => ({ "--mask": `url("${skillIcons[image]}")` });
+const maskStyle = (image: string) => ({
+  "--mask": `url("${skillIcons[image]}")`,
+});
 </script>
 <template>
   <section id="resume">
@@ -40,7 +42,9 @@ const maskStyle = (image: string) => ({ "--mask": `url("${skillIcons[image]}")` 
           >
             <p class="stage-header">
               <span class="stage-employer">{{
-                stage.employer === "education" ? $t("resume.education") : stage.employer
+                stage.employer === "education"
+                  ? $t("resume.education")
+                  : stage.employer
               }}</span>
               <span v-if="stage.kind" class="stage-kind">
                 · {{ $t(`resume.kinds.${stage.kind}`) }}</span
@@ -51,19 +55,32 @@ const maskStyle = (image: string) => ({ "--mask": `url("${skillIcons[image]}")` 
               :key="roleIndex"
               class="role"
               :class="{ current: !role.end && role.start.includes('-') }"
+              data-reveal="mark"
             >
               <span class="role-period">{{ period(role) }}</span>
               <p class="role-title">
                 {{ role.titleKey ? $t(`resume.${role.titleKey}`) : role.title }}
               </p>
               <p v-if="role.client || role.clientKey" class="role-client">
-                {{ role.clientKey ? $t(`resume.${role.clientKey}`) : role.client }}
+                {{
+                  role.clientKey ? $t(`resume.${role.clientKey}`) : role.client
+                }}
               </p>
               <div v-if="role.stack" class="d-flex flex-wrap ga-1 mt-3">
-                <v-chip v-for="tech in role.stack" :key="tech.name" size="small" label>
-                  <span v-if="tech.image" class="tech-mask mr-2" :style="maskStyle(tech.image)" />
-                  <v-icon v-else size="20" class="mr-2 accent">{{ tech.icon }}</v-icon
-                  >{{ tech.name }}
+                <v-chip
+                  v-for="tech in role.stack"
+                  :key="tech.name"
+                  size="small"
+                  label
+                >
+                  <span
+                    v-if="tech.image"
+                    class="tech-mask mr-2"
+                    :style="maskStyle(tech.image)"
+                  />
+                  <v-icon v-else size="20" class="mr-2 accent">{{
+                    tech.icon
+                  }}</v-icon>{{ tech.name }}
                 </v-chip>
               </div>
             </div>
@@ -137,29 +154,43 @@ const maskStyle = (image: string) => ({ "--mask": `url("${skillIcons[image]}")` 
 .role + .role {
   margin-top: 32px;
 }
-/* The dot: back across the card's padding and border, onto the line. */
+/* The dot: back across the card's padding and border, onto the line. Lit by
+   default; with the reveal plugin running it waits, grey, until its own role
+   scrolls into view, so the dots light up one by one as the reader goes down. */
 .role::before {
-  background: var(--v-theme-gray3);
-  border: 2px solid var(--v-theme-gray2);
+  background: var(--v-theme-primary);
+  border: 2px solid var(--v-theme-primary);
   border-radius: 50%;
   box-sizing: border-box;
   content: "";
   height: var(--dot);
-  left: calc(-1 * (var(--pad) + 1px + var(--gutter) - var(--line-x)) - var(--dot) / 2);
+  left: calc(
+    -1 * (var(--pad) + 1px + var(--gutter) - var(--line-x)) - var(--dot) / 2
+  );
   position: absolute;
   top: calc((var(--period) - var(--dot)) / 2);
   transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease;
+    background-color 0.45s ease,
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* after the card has started rising, so the light lands on a settled dot */
+  transition-delay: 0.2s;
   width: var(--dot);
 }
-.role.current::before,
-.role:hover::before {
-  background: var(--v-theme-primary);
-  border-color: var(--v-theme-primary);
+.reveal-ready .role:not(.revealed)::before {
+  background: var(--v-theme-gray3);
+  border-color: var(--v-theme-gray2);
+  transform: scale(0.7);
+}
+.reveal-ready .role.reveal-instant::before {
+  transition: none;
 }
 .role.current::before {
   box-shadow: 0 0 0 4px rgba(40, 233, 140, 0.18);
+}
+.reveal-ready .role.current:not(.revealed)::before {
+  box-shadow: none;
 }
 .role-period {
   color: var(--v-theme-gray1);
